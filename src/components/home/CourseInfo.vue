@@ -23,12 +23,8 @@ const { el } = useReveal()
           <dd>{{ site.course }}</dd>
         </div>
         <div class="info-item">
-          <dt>Year</dt>
-          <dd>{{ site.year }}</dd>
-        </div>
-        <div class="info-item">
-          <dt>Semester</dt>
-          <dd>{{ site.semester }}</dd>
+          <dt>Semester &amp; year</dt>
+          <dd>Semester {{ site.semester }}, {{ site.year }}</dd>
         </div>
         <div class="info-item">
           <dt>Lecturer</dt>

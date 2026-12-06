@@ -37,7 +37,8 @@ const bestRowIndex = computed(() => {
             :style="{ textAlign: col.align || 'left' }"
             scope="col"
           >
-            {{ col.label }}
+            <template v-if="col.label">{{ col.label }}</template>
+            <span v-else class="visually-hidden">Row</span>
           </th>
         </tr>
       </thead>

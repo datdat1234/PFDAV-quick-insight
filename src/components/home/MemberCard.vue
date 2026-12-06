@@ -3,6 +3,7 @@ import { useReveal } from '../../composables/useReveal.js'
 
 defineProps({
   member: { type: Object, required: true },
+  specificRole: { type: Object, required: false },
   index: { type: Number, default: 0 },
 })
 
@@ -12,8 +13,16 @@ const { el } = useReveal()
 <template>
   <div ref="el" class="member-card" data-reveal :style="{ transitionDelay: `${index * 60}ms` }">
     <p class="member-name">{{ member.fullName }}</p>
-    <span class="id-tag">{{ member.id }}</span>
-    <p class="member-role">Role: {{ member.role }}</p>
+    <p class="member-id">{{ member.id }}</p>
+    <p v-if="specificRole" class="member-id">
+      <strong>Role:</strong> {{ specificRole.descrb }}
+    </p>
+    <div v-else v-for="(item, index) in member.roles" :key="index">
+      <span class="role-tag">
+        {{ item.role }}
+      </span>
+      <p class="member-role">{{ item.descrb }}</p>
+    </div>
     <a
       v-if="member.gitLink"
       :href="member.gitLink"
@@ -53,12 +62,17 @@ const { el } = useReveal()
 }
 
 .member-role {
+  margin-left: 5px;
+  font-size: 0.9rem;
+}
+
+.member-id {
   margin: 0;
   color: var(--text-muted);
   font-size: 0.85rem;
 }
 
-.id-tag {
+.role-tag {
   align-self: flex-start;
   border: 1px solid var(--border);
   border-radius: 999px;
