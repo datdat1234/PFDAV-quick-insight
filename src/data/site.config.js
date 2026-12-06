@@ -20,18 +20,34 @@ const defaultSite = {
     {
       fullName: 'Nguyễn Nhật Hạ',
       id: '2670276',
-      role:  [
-        'Tabular',
-        'Image'
+      roles: [
+        {
+          role : 'Tabular', 
+          descrb: 'Data collection, EDA, preprocessing, model training, model evaluation'
+        },
+        {
+          role : 'Text',
+          descrb: 'Data collection'
+        },
+        {
+          role : 'Image',
+          descrb: 'Data collection, EDA, preprocessing, model training, model evaluation'
+        }
       ],
       gitLink: 'https://github.com/nhatha32'
     },
     {
       fullName: 'Lê Phước Đạt',
       id: '2670266',
-      role: [
-        'Text',
-        'Image'
+      roles: [
+        {
+          role : 'Text',
+          descrb: 'Data evaluation, EDA, preprocessing, model training, model evaluation'
+        },
+        {
+          role : 'Image',
+          descrb : 'Data evaluation, Support EDA, model evaluation'
+        }
       ],
       gitLink: 'https://github.com/datdat1234'
     },

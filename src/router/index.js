@@ -6,6 +6,7 @@ import NotFoundView from '../views/NotFoundView.vue'
 import { site } from '../data/site.config.js'
 
 const routes = [
+  { path: '/', redirect: '/PFDAV-quick-insight/' },
   { path: '/PFDAV-quick-insight/', name: 'home', component: HomeView },
   { path: '/PFDAV-quick-insight/projects/:slug', name: 'project', component: ProjectView },
   { path: '/PFDAV-quick-insight/admin', name: 'admin', component: AdminView },

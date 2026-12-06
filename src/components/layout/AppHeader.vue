@@ -21,14 +21,14 @@ function goHomeAnchor(hash) {
     document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' })
     return
   }
-  router.push({ path: '/PFDAV-quick-insight/', hash })
+  router.push({ path: '/', hash })
 }
 </script>
 
 <template>
   <header class="app-header" :class="{ scrolled }">
     <div class="container header-row">
-      <router-link to="/PFDAV-quick-insight/" class="group-name">{{ site.group }}</router-link>
+      <router-link to="/" class="group-name">{{ site.group }}</router-link>
 
       <button
         class="menu-toggle"
@@ -43,7 +43,7 @@ function goHomeAnchor(hash) {
 
       <nav id="header-nav" class="header-nav" :class="{ open: menuOpen }" aria-label="Primary">
         <a href="#course" class="underline-link" @click.prevent="goHomeAnchor('#course')">Course</a>
-        <a href="#group" class="underline-link" @click.prevent="goHomeAnchor('#group')">Group</a>
+        <a href="#team" class="underline-link" @click.prevent="goHomeAnchor('#team')">Team</a>
         <a href="#projects" class="underline-link" @click.prevent="goHomeAnchor('#projects')">Projects</a>
         <a
           :href="site.repoLink"

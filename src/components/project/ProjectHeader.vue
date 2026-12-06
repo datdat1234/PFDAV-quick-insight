@@ -1,6 +1,7 @@
 <script setup>
 import { site } from '../../data/site.config.js'
 import { dataTypeColor } from '../../utils/dataTypeColors.js'
+import MemberCard from '../home/MemberCard.vue'
 
 defineProps({
   project: { type: Object, required: true },
@@ -12,13 +13,14 @@ defineProps({
     <span class="data-badge" :style="{ borderColor: dataTypeColor(project.dataType), color: dataTypeColor(project.dataType) }">
       {{ project.dataType }}
     </span>
-    <h1>{{ project.title }}</h1>
-    <p class="project-group">{{ site.group }}</p>
-    <ul class="member-list">
-      <li v-for="member in site.members" :key="member.id">
-        {{ member.fullName }} · {{ member.id }} · {{ member.role }}
-      </li>
-    </ul>
+    <h1 v-if="project.pageTitle" class="page-title">{{ project.pageTitle }}</h1>
+    <h1 v-else>{{ project.title }}</h1>
+    <MemberCard
+      :key="site.members[0].id"
+      :member="site.members[0]"
+      :specificRole="site.members[0].roles.find((r) => r.role === 'Tabular')"
+      :index="idx"
+    />
   </header>
 </template>
 
@@ -39,6 +41,11 @@ defineProps({
 
 h1 {
   font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+h1.page-title {
+  font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .project-group {

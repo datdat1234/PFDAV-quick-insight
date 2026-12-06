@@ -12,13 +12,16 @@
  *  | { type:'chart', chartType:'bar'|'line'|'pie'|'doughnut'|'scatter'|'radar',
  *      labels?:string[], datasets:{ label:string, data:any[] }[], options?:object,
  *      caption?:string, explanation?:string, explanationPosition?:'right'|'below' }
+ *  | { type:'markdown', content:string }                                // lists, **bold**, *italic*, `code`, links, $LaTeX$
+ *  | { type:'heading', text:string, level:number }                       // sub-heading inside a section (notebook H3+)
+ *  | { type:'output', content:string }                                   // preformatted text output (monospace, scrolls)
  * )} Block
  */
 /** @typedef {{ id:string, title:string, defaultOpen?:boolean, blocks:Block[] }} Section */
 /**
  * @typedef {{
  *  slug:string, title:string, dataType:string, summary:string,
- *  problem:string, dataset:string,
+ *  pageTitle?:string, problem:string, dataset:string,
  *  notebook:NotebookLinks, reportPdf:string, youtube:string,
  *  sections:Section[]
  * }} Project

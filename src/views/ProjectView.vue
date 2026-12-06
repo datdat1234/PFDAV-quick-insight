@@ -69,7 +69,15 @@ function goToProject(slug) {
         </div>
         <div class="info-card">
           <h2>Dataset</h2>
-          <p>{{ project.dataset }}</p>
+          <div v-for="(value, key) in project.dataset" :key="key">
+            <p v-if="key !== 'url'">
+              <strong>{{ key }}: </strong> 
+              <a v-if="key === 'Data source'" :href="project.dataset.url" target="_blank" rel="noopener noreferrer" style="color: var(--text-muted); text-decoration: underline;">
+                {{ value }}
+              </a>
+              <span v-else>{{ value }}</span>
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -170,19 +178,24 @@ h2 {
   padding: 20px;
 }
 
+.info-card {
+  min-width: 0;
+}
+
 .info-card p {
   color: var(--text-muted);
+  overflow-wrap: anywhere;
 }
 
 .sections-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
+  gap: 10px;
 }
 
 @media (min-width: 1024px) {
   .sections-layout {
-    grid-template-columns: 220px 1fr;
+    grid-template-columns: 150px 1fr;
   }
 }
 
@@ -221,6 +234,10 @@ h2 {
 
 .toc a:hover {
   color: var(--accent-2);
+}
+
+.sections-main {
+  min-width: 0;
 }
 
 .expand-controls {

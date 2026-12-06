@@ -4,6 +4,9 @@ import MetricCards from './MetricCards.vue'
 import DataTable from './DataTable.vue'
 import FigureBlock from './FigureBlock.vue'
 import ChartBlock from './ChartBlock.vue'
+import MarkdownBlock from './MarkdownBlock.vue'
+import HeadingBlock from './HeadingBlock.vue'
+import OutputBlock from './OutputBlock.vue'
 
 defineProps({
   blocks: { type: Array, required: true },
@@ -14,6 +17,9 @@ defineProps({
   <div class="section-renderer">
     <template v-for="(block, idx) in blocks" :key="idx">
       <TextBlock v-if="block.type === 'text'" :content="block.content" />
+      <MarkdownBlock v-else-if="block.type === 'markdown'" :content="block.content" />
+      <HeadingBlock v-else-if="block.type === 'heading'" :text="block.text" :level="block.level" />
+      <OutputBlock v-else-if="block.type === 'output'" :content="block.content" />
       <MetricCards v-else-if="block.type === 'metrics'" :items="block.items" />
       <DataTable
         v-else-if="block.type === 'table'"
