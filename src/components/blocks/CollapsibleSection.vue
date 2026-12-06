@@ -1,12 +1,16 @@
 <script setup>
-import { ref, onMounted, watch } from 'vue'
+import { ref, onMounted, watch, computed } from 'vue'
 
 const props = defineProps({
   id: { type: String, required: true },
   title: { type: String, required: true },
   defaultOpen: { type: Boolean, default: false },
+  headingLevel: { type: Number, default: 3 },
+  contentLevel: { type: Number, default: 0 },
 })
+const emit = defineEmits(['open-change'])
 
+const headingTag = computed(() => `h${Math.min(Math.max(props.headingLevel, 3), 6)}`)
 const storageKey = `section-open:${props.id}`
 const open = ref(props.defaultOpen)
 
@@ -17,6 +21,7 @@ onMounted(() => {
   } catch {
     /* sessionStorage unavailable */
   }
+  emit('open-change', open.value)
 })
 
 watch(open, (val) => {
@@ -25,6 +30,7 @@ watch(open, (val) => {
   } catch {
     /* sessionStorage unavailable */
   }
+  emit('open-change', val)
 })
 
 function toggle() {
@@ -35,15 +41,20 @@ function setOpen(val) {
   open.value = val
 }
 
-defineExpose({ setOpen })
+defineExpose({ setOpen, toggle })
 </script>
 
 <template>
   <section class="collapsible-section" :id="id" :aria-labelledby="`${id}-heading`">
-    <h3 :id="`${id}-heading`">
+    <component
+      :is="headingTag"
+      :id="`${id}-heading`"
+      :class="{ [`content-level-${contentLevel}`]: contentLevel > 0 }"
+    >
       <button
         type="button"
         class="section-toggle"
+        :class="{ [`content-level-${contentLevel}`]: contentLevel > 0 }"
         :aria-expanded="open"
         :aria-controls="`${id}-panel`"
         @click="toggle"
@@ -61,7 +72,7 @@ defineExpose({ setOpen })
           <path d="M6 9l6 6 6-6" />
         </svg>
       </button>
-    </h3>
+    </component>
     <div
       :id="`${id}-panel`"
       class="section-panel"
@@ -83,7 +94,7 @@ defineExpose({ setOpen })
   overflow: hidden;
 }
 
-h3 {
+:is(h3, h4, h5, h6) {
   margin: 0;
 }
 
@@ -99,6 +110,25 @@ h3 {
   font-size: 1.05rem;
   font-weight: 600;
   text-align: left;
+}
+
+.section-toggle.content-level-3 {
+  font-size: 1.2rem;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.section-toggle.content-level-4 {
+  font-size: 1.08rem;
+}
+
+.section-toggle.content-level-5 {
+  font-size: 1rem;
+}
+
+.section-toggle.content-level-6 {
+  color: var(--text-muted);
+  font-size: 0.95rem;
 }
 
 .chevron {

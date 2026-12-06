@@ -6,7 +6,9 @@ import BackButton from '../components/layout/BackButton.vue'
 import ProjectHeader from '../components/project/ProjectHeader.vue'
 import ProjectResources from '../components/project/ProjectResources.vue'
 import CollapsibleSection from '../components/blocks/CollapsibleSection.vue'
-import SectionRenderer from '../components/blocks/SectionRenderer.vue'
+import SectionContentRenderer from '../components/blocks/SectionContentRenderer.vue'
+import ProjectTocNode from '../components/project/ProjectTocNode.vue'
+import { buildSectionOutline } from '../utils/projectOutline.js'
 import NotFoundView from './NotFoundView.vue'
 
 const route = useRoute()
@@ -25,9 +27,40 @@ const nextProject = computed(() => {
 })
 
 const sectionRefs = ref({})
+const openStates = ref({})
+const projectOutline = computed(() => project.value?.sections.map(buildSectionOutline) ?? [])
 
-function setSectionRef(id, el) {
+function outlineHeadings(items) {
+  return items
+    .filter((item) => item.kind === 'heading')
+    .map((item) => ({
+      id: item.id,
+      title: item.title,
+      defaultOpen: true,
+      children: outlineHeadings(item.children),
+    }))
+}
+
+const projectToc = computed(() =>
+  projectOutline.value.map((section) => ({
+    id: section.id,
+    title: section.title,
+    defaultOpen: !!section.defaultOpen,
+    children: outlineHeadings(section.outline),
+  })),
+)
+
+function setCollapsibleRef(id, el) {
   if (el) sectionRefs.value[id] = el
+  else delete sectionRefs.value[id]
+}
+
+function setOpenState(id, isOpen) {
+  openStates.value[id] = isOpen
+}
+
+function toggleOutlineItem(id) {
+  sectionRefs.value[id]?.toggle()
 }
 
 function expandAll() {
@@ -38,8 +71,19 @@ function collapseAll() {
   Object.values(sectionRefs.value).forEach((comp) => comp?.setOpen(false))
 }
 
+function findOutlinePath(items, id, ancestors = []) {
+  for (const item of items) {
+    const path = [...ancestors, item.id]
+    if (item.id === id) return path
+    const childPath = findOutlinePath(item.children ?? item.outline ?? [], id, path)
+    if (childPath) return childPath
+  }
+  return null
+}
+
 async function goToSection(id) {
-  sectionRefs.value[id]?.setOpen(true)
+  const path = findOutlinePath(projectOutline.value, id)
+  path?.forEach((itemId) => sectionRefs.value[itemId]?.setOpen(true))
   await nextTick()
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
@@ -93,9 +137,14 @@ function goToProject(slug) {
         <nav class="toc" aria-label="Table of contents">
           <p class="toc-title">On this page</p>
           <ul>
-            <li v-for="s in project.sections" :key="s.id">
-              <a href="javascript:void(0)" @click="goToSection(s.id)">{{ s.title }}</a>
-            </li>
+            <ProjectTocNode
+              v-for="section in projectToc"
+              :key="section.id"
+              :item="section"
+              :open-states="openStates"
+              @navigate="goToSection"
+              @toggle="toggleOutlineItem"
+            />
           </ul>
         </nav>
 
@@ -107,14 +156,19 @@ function goToProject(slug) {
 
           <div class="sections-list">
             <CollapsibleSection
-              v-for="s in project.sections"
+              v-for="s in projectOutline"
               :key="s.id"
-              :ref="(el) => setSectionRef(s.id, el)"
+              :ref="(el) => setCollapsibleRef(s.id, el)"
               :id="s.id"
               :title="s.title"
               :default-open="!!s.defaultOpen"
+              @open-change="setOpenState(s.id, $event)"
             >
-              <SectionRenderer :blocks="s.blocks" />
+              <SectionContentRenderer
+                :items="s.outline"
+                :register-collapsible-ref="setCollapsibleRef"
+                :on-open-change="setOpenState"
+              />
             </CollapsibleSection>
           </div>
         </div>
@@ -212,20 +266,12 @@ h2 {
   margin-bottom: 10px;
 }
 
-.toc ul {
+.toc > ul {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-
-.toc a {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-}
-
-.toc a:hover {
-  color: var(--accent-2);
+  gap: 6px;
+  padding: 0;
 }
 
 .sections-main {
