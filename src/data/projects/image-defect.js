@@ -11,7 +11,7 @@ export const project = {
     'A manufacturing line needs automated visual inspection to catch surface defects (scratches, dents, discoloration) that manual spot-checks miss at full production speed.',
   dataset:
     'Public industrial defect dataset: ~3,600 labeled part images across 6 defect classes plus "no defect", 256x256 resolution. License: CC BY-NC 4.0.',
-  notebook: { github: 'https://github.com/hao456c/report-something-for-somebody/tree/main/notebooks/image-defect.ipynb', colab: '' },
+  notebook: { github: '', colab: '' },
   reportPdf: '',
   youtube: '',
   sections: [
