@@ -132,14 +132,6 @@ function goToProject(slug) {
           ← {{ prevProject.title }}
         </button>
         <span v-else></span>
-        <button
-          v-if="nextProject"
-          type="button"
-          class="nav-link next"
-          @click="goToProject(nextProject.slug)"
-        >
-          {{ nextProject.title }} →
-        </button>
       </div>
       <div class="container bottom-back">
         <BackButton />
@@ -263,6 +255,10 @@ h2 {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.sections-list :deep(.section-panel:not(.open)) {
+  display: none;
 }
 
 .prev-next {
