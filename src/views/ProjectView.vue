@@ -176,17 +176,6 @@ function goToProject(slug) {
     </section>
 
     <section class="section-band prev-next-area">
-      <div class="container prev-next">
-        <button
-          v-if="prevProject"
-          type="button"
-          class="nav-link prev"
-          @click="goToProject(prevProject.slug)"
-        >
-          ← {{ prevProject.title }}
-        </button>
-        <span v-else></span>
-      </div>
       <div class="container bottom-back">
         <BackButton />
       </div>
