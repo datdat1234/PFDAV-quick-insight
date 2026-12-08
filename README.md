@@ -8,12 +8,13 @@ Content is split across a few files so each project can be edited on its own, wi
 
 - **`src/data/site.config.js`** — course info and group only:
   - `university`, `major`, `course`, `semester`, `year`, `teacher`, `group`, `repoLink` — shown on the home page and footer.
-  - `members` — array of `{ fullName, id, role, gitLink }`. Rendered as cards on the home page and a compact list on each project page.
+  - `members` — array of `{ fullName, id, role, gitLink }`. Rendered as cards on the home page and an author card on each project page.
   - `projects` — do not edit the array literally here; it's assembled from the three files below. Keep exactly 3 imports/entries.
 
 - **`src/data/projects/<slug>.js`** — one file per sub-project (`tabular-churn.js`, `text-sentiment.js`, `image-defect.js`). Each exports a single `project` object:
   - `slug` — used in the URL (`/#/projects/<slug>`). Must be unique; rename the file to match if you change it.
   - `title`, `dataType`, `summary`, `problem`, `dataset` — plain text/strings.
+  - `authorId` — student ID of the member credited on the project page; must match a `members[].id` in `site.config.js`.
   - `notebook.github` / `notebook.colab` — links to notebooks. Leave empty (`''`) to show a disabled "Coming soon" button instead of a dead link.
   - `reportPdf` — path to a PDF under `public/reports/` (e.g. `'reports/p1.pdf'`), or `''` for "Coming soon".
   - `youtube` — a full YouTube URL (`watch?v=`, `youtu.be/...`, or `/shorts/...`) or a bare video id. Leave `''` to hide the embed and show "Coming soon".

@@ -148,6 +148,12 @@ async function copyExport() {
                 <option v-for="t in dataTypes" :key="t" :value="t">{{ t }}</option>
               </select>
             </label>
+            <label>
+              Author
+              <select v-model="project.authorId">
+                <option v-for="m in site.members" :key="m.id" :value="m.id">{{ m.fullName }}</option>
+              </select>
+            </label>
             <label class="span-2">Summary<textarea v-model="project.summary" rows="2"></textarea></label>
             <label class="span-2">Problem<textarea v-model="project.problem" rows="2"></textarea></label>
             <label class="span-2">Dataset<textarea v-model="project.dataset" rows="2"></textarea></label>

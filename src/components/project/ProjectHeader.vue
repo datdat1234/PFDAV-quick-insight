@@ -1,11 +1,20 @@
 <script setup>
+import { computed } from 'vue'
 import { site } from '../../data/site.config.js'
 import { dataTypeColor } from '../../utils/dataTypeColors.js'
 import MemberCard from '../home/MemberCard.vue'
 
-defineProps({
+const props = defineProps({
   project: { type: Object, required: true },
 })
+
+const author = computed(
+  () => site.members.find((m) => m.id === props.project.authorId) ?? site.members[0],
+)
+
+const authorRole = computed(
+  () => author.value?.roles?.find((r) => r.role === props.project.dataType),
+)
 </script>
 
 <template>
@@ -16,10 +25,10 @@ defineProps({
     <h1 v-if="project.pageTitle" class="page-title">{{ project.pageTitle }}</h1>
     <h1 v-else>{{ project.title }}</h1>
     <MemberCard
-      :key="site.members[0].id"
-      :member="site.members[0]"
-      :specificRole="site.members[0].roles.find((r) => r.role === project.dataType)"
-      :index="idx"
+      v-if="author"
+      :key="author.id"
+      :member="author"
+      :specificRole="authorRole"
     />
   </header>
 </template>

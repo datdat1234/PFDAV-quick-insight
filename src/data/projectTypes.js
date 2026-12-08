@@ -21,6 +21,7 @@
 /**
  * @typedef {{
  *  slug:string, title:string, dataType:string, summary:string,
+ *  authorId?:string,
  *  pageTitle?:string, problem:string, dataset:string|Record<string,string>,
  *  notebook:NotebookLinks, reportPdf:string, youtube:string,
  *  sections:Section[]
