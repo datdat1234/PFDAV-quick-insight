@@ -21,7 +21,7 @@
 /**
  * @typedef {{
  *  slug:string, title:string, dataType:string, summary:string,
- *  pageTitle?:string, problem:string, dataset:string,
+ *  pageTitle?:string, problem:string, dataset:string|Record<string,string>,
  *  notebook:NotebookLinks, reportPdf:string, youtube:string,
  *  sections:Section[]
  * }} Project

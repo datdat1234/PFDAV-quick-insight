@@ -18,7 +18,7 @@ defineProps({
     <MemberCard
       :key="site.members[0].id"
       :member="site.members[0]"
-      :specificRole="site.members[0].roles.find((r) => r.role === 'Tabular')"
+      :specificRole="site.members[0].roles.find((r) => r.role === project.dataType)"
       :index="idx"
     />
   </header>
