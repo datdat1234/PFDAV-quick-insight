@@ -2932,5 +2932,27 @@ export const sections = [
         }
       }
     ]
+  },
+  {
+    "id": "tabular-conclusion",
+    "title": "04 - Conclusion",
+    "defaultOpen": false,
+    "blocks": [
+      {
+        "type": "markdown",
+        "content": "- **Dataset Overview:** The analysis explores the Vietnam Housing Dataset (2024) consisting of **30,229** property listings across **12** features (`Address`, `Area`, `Frontage`, `Access Road`, `House direction`, `Balcony direction`, `Floors`, `Bedrooms`, `Bathrooms`, `Legal status`, `Furniture state`, and the target `Price` in billion VND).\n- **Data Quality & Missingness:**\n  - The dataset contains **0 exact duplicates** and **0 non-positive values** across numeric columns.\n  - **9 out of 12** columns contain missing values. `Balcony direction` (82.65%) and `House direction` (70.26%) have excessive missing rates and are strong candidates for removal, while `Bathrooms` (23.40%) and `Bedrooms` (17.08%) show high missingness co-occurrence ($r = 0.8$).\n- **Feature Distributions & Domain Checks:**\n  - `Price` is nearly symmetric (mean **5.87**, median **5.90** billion VND, range **1.0–11.5**). In contrast, `Area` (skew **3.89**), `Frontage` (skew **8.09**), and `Access Road` (skew **3.74**) are heavily right-skewed.\n  - Domain-specific checks against **TCVN 9411:2012** (minimum area $\\ge 30\\text{ m}^2$, frontage $\\ge 3.0\\text{ m}$, aspect ratio 1:1–1:10) and **Circular No. 06/2021/TT-BXD** (mostly 1–7 floors, with only 5 records exceeding 7 floors) confirmed a small proportion of structural anomalies (~0.3%–3.8%) to clean prior to modeling.\n- **Key Price Drivers:** `Area`, `Frontage`, and `Access Road` alone do not exhibit a strict global linear correlation with `Price` due to the dominant impact of **location (`Address`)**. Meanwhile, structural capacity features such as `Floors` and `Bedrooms` show a clear upward trend in median property price."
+      }
+    ]
+  },
+  {
+    "id": "tabular-future-directions",
+    "title": "05 - Future Development Directions",
+    "defaultOpen": false,
+    "blocks": [
+      {
+        "type": "markdown",
+        "content": "- **Location Feature Engineering:** Parse `Address` into structured administrative levels (Province/City, District, Ward, Street) and apply target encoding or geospatial coordinates (distance to city centers, major roads, and amenities) to capture the strong regional price variance.\n- **Data Cleaning & Imputation Pipeline:** Drop ultra-sparse columns (`Balcony direction`, `House direction`), filter out domain anomalies (e.g., `Area` < 30 m², `Floors` > 7), and apply group-wise imputation (e.g., median by District/Property type) for `Frontage`, `Access Road`, `Bedrooms`, and `Bathrooms`.\n- **Feature Transformation & Interaction Terms:** Apply log/quantile transformations to skewed features (`Area`, `Frontage`, `Access Road`) and engineer domain features such as `Price_per_m2` (for analysis), `Area_x_Floors` (estimated total floor area), and `Frontage_to_Depth` ratio.\n- **Model Benchmarking & Tuning:** Train and compare tree-based regression models (`DecisionTreeRegressor`, `LightGBM`, `XGBoost`) using `KFold` cross-validation on `RMSE`, `MAE`, `MAPE`, and `R²`, followed by hyperparameter tuning (e.g., Optuna) and feature importance analysis (SHAP) to interpret price drivers across different cities.\n- **Deployment & Data Enrichment:** Package the best-performing pipeline into an interactive web app (e.g., Streamlit/Gradio) for real-time price estimation, and enrich the dataset with temporal listing dates and macroeconomic/infrastructure indicators to track market trends over time."
+      }
+    ]
   }
 ]
