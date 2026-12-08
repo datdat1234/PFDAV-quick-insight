@@ -7,6 +7,7 @@ export const project = {
   slug: 'predicting-house-price-in-vietnam',
   title: pageTitle,
   dataType: 'Tabular',
+  authorId: '2670276',
   summary: problem,
   problem,
   dataset,

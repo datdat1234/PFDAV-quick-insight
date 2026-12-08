@@ -41,6 +41,10 @@ const defaultSite = {
       id: '2670266',
       roles: [
         {
+          role : 'Tabular',
+          descrb: 'Data collection'
+        },
+        {
           role : 'Text',
           descrb: 'Data evaluation, EDA, preprocessing, model training, model evaluation'
         },

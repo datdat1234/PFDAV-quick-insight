@@ -7,6 +7,7 @@ export const project = {
   slug: 'text-sentiment',
   title: pageTitle,
   dataType: 'Text',
+  authorId: '2670266',
   summary: problem,
   problem,
   dataset,

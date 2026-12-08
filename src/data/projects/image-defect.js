@@ -5,6 +5,7 @@ export const project = {
   slug: 'image-defect',
   title: 'Comming soon',
   dataType: 'Image',
+  authorId: '2670276',
   summary:
     'A CNN-based classifier that flags surface defects on manufactured parts from camera images, built for a quality-control inspection line.',
   problem:
