@@ -542,7 +542,7 @@ export const sections = [
       },
       {
         "type": "output",
-        "content": "Đã tìm thấy dữ liệu chia tập v3 cố định trên Drive, đang nạp lại...\nTrain size: 12,455 | Val size: 2,669 | Test size: 2,669\nData Leakage Check: PASSED (0 overlap)"
+        "content": "Found fixed v3 split data on Drive, reloading...\nTrain size: 12,455 | Val size: 2,669 | Test size: 2,669\nData Leakage Check: PASSED (0 overlap)"
       },
       {
         "type": "heading",
@@ -593,7 +593,7 @@ export const sections = [
       },
       {
         "type": "output",
-        "content": "[resnet50 | feature_extractor] Trainable params: 40,980 / 23,549,012 (0.17%)\n🔄 Phát hiện checkpoint tại /content/drive/MyDrive/Album_Genre_Outputs/v3_improved/ckpt_resnet50_fe_v3.pt. Đang khôi phục...\n✅ Khôi phục xong! Tiếp tục từ Epoch 11/10 (Best Val Macro F1: 0.2457)\n⚡ Mô hình resnet50_fe_v3.pt đã hoàn tất huấn luyện trước đó. Đang nạp lại bản tốt nhất..."
+        "content": "[resnet50 | feature_extractor] Trainable params: 40,980 / 23,549,012 (0.17%)\n🔄 Checkpoint detected at /content/drive/MyDrive/Album_Genre_Outputs/v3_improved/ckpt_resnet50_fe_v3.pt. Restoring...\n✅ Restoration complete! Resuming from Epoch 11/10 (Best Val Macro F1: 0.2457)\n⚡ Model resnet50_fe_v3.pt has already finished training previously. Reloading the best checkpoint..."
       },
       {
         "type": "heading",
@@ -606,7 +606,7 @@ export const sections = [
       },
       {
         "type": "output",
-        "content": "[resnet50 | fine_tune] Trainable params: 22,104,084 / 23,549,012 (93.86%)\n🔄 Phát hiện checkpoint tại /content/drive/MyDrive/Album_Genre_Outputs/v3_improved/ckpt_resnet50_ft_v3.pt. Đang khôi phục...\n✅ Khôi phục xong! Tiếp tục từ Epoch 20/20 (Best Val Macro F1: 0.3184)\n⚡ Mô hình resnet50_ft_v3.pt đã hoàn tất huấn luyện trước đó. Đang nạp lại bản tốt nhất..."
+        "content": "[resnet50 | fine_tune] Trainable params: 22,104,084 / 23,549,012 (93.86%)\n🔄 Checkpoint detected at /content/drive/MyDrive/Album_Genre_Outputs/v3_improved/ckpt_resnet50_ft_v3.pt. Restoring...\n✅ Restoration complete! Resuming from Epoch 20/20 (Best Val Macro F1: 0.3184)\n⚡ Model resnet50_ft_v3.pt has already finished training previously. Reloading the best checkpoint..."
       },
       {
         "type": "heading",
@@ -619,7 +619,7 @@ export const sections = [
       },
       {
         "type": "output",
-        "content": "[vit_base_patch16_224 | feature_extractor] Trainable params: 15,380 / 85,814,036 (0.02%)\n🔄 Phát hiện checkpoint tại /content/drive/MyDrive/Album_Genre_Outputs/v3_improved/ckpt_vit_b16_fe_v3.pt. Đang khôi phục...\n✅ Khôi phục xong! Tiếp tục từ Epoch 11/10 (Best Val Macro F1: 0.3004)\n⚡ Mô hình vit_b16_fe_v3.pt đã hoàn tất huấn luyện trước đó. Đang nạp lại bản tốt nhất..."
+        "content": "[vit_base_patch16_224 | feature_extractor] Trainable params: 15,380 / 85,814,036 (0.02%)\n🔄 Checkpoint detected at /content/drive/MyDrive/Album_Genre_Outputs/v3_improved/ckpt_vit_b16_fe_v3.pt. Restoring...\n✅ Restoration complete! Resuming from Epoch 11/10 (Best Val Macro F1: 0.3004)\n⚡ Model vit_b16_fe_v3.pt has already finished training previously. Reloading the best checkpoint..."
       },
       {
         "type": "heading",
@@ -632,7 +632,7 @@ export const sections = [
       },
       {
         "type": "output",
-        "content": "[vit_base_patch16_224 | fine_tune] Trainable params: 28,368,404 / 85,814,036 (33.06%)\n🔄 Phát hiện checkpoint tại /content/drive/MyDrive/Album_Genre_Outputs/v3_improved/ckpt_vit_b16_ft_v3.pt. Đang khôi phục...\n✅ Khôi phục xong! Tiếp tục từ Epoch 16/15 (Best Val Macro F1: 0.3813)\n⚡ Mô hình vit_b16_ft_v3.pt đã hoàn tất huấn luyện trước đó. Đang nạp lại bản tốt nhất..."
+        "content": "[vit_base_patch16_224 | fine_tune] Trainable params: 28,368,404 / 85,814,036 (33.06%)\n🔄 Checkpoint detected at /content/drive/MyDrive/Album_Genre_Outputs/v3_improved/ckpt_vit_b16_ft_v3.pt. Restoring...\n✅ Restoration complete! Resuming from Epoch 16/15 (Best Val Macro F1: 0.3813)\n⚡ Model vit_b16_ft_v3.pt has already finished training previously. Reloading the best checkpoint..."
       },
       {
         "type": "figure",
@@ -667,7 +667,7 @@ export const sections = [
       },
       {
         "type": "output",
-        "content": "=== BẢNG SO SÁNH KẾT QUẢ TRÊN TẬP TEST (v3) ===\n🏆 Mô hình tốt nhất trên tập Test: Ensemble (0.7 ViT FT + 0.3 ResNet FT) (Top-1: 37.17%, Top-5: 73.21%, Macro F1: 0.3565)"
+        "content": "=== TEST SET RESULTS COMPARISON TABLE (v3) ===\n🏆 Best model on Test set: Ensemble (0.7 ViT FT + 0.3 ResNet FT) (Top-1: 37.17%, Top-5: 73.21%, Macro F1: 0.3565)"
       },
       {
         "type": "table",
@@ -679,7 +679,7 @@ export const sections = [
           },
           {
             "key": "c1",
-            "label": "Phương pháp"
+            "label": "Method"
           },
           {
             "key": "c2",
@@ -778,7 +778,7 @@ export const sections = [
       },
       {
         "type": "output",
-        "content": "=== TOP 10 CẶP THỂ LOẠI DỄ NHẦM LẪN NHẤT ==="
+        "content": "=== TOP 10 MOST CONFUSED GENRE PAIRS ==="
       },
       {
         "type": "table",

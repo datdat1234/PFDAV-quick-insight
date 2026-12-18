@@ -1,5 +1,5 @@
 /**
- * Content for the Tabular project page, extracted from `asm_tabular.ipynb` (run `scripts/extract_notebook.py`).
+ * Content for the Tabular project page, extracted from `asm_tabular.ipynb`.
  * Only notebook text, tables and figure outputs — no source code.
  */
 
@@ -39,7 +39,7 @@ export const sections = [
           {
             "label": "Columns with missing values",
             "value": "9"
-          },
+          }
         ]
       },
       {
@@ -2143,7 +2143,7 @@ export const sections = [
           },
           {
             "label": "Entries after deleting rows",
-            "value": "30165"
+            "value": "30162"
           },
           {
             "label": "Columns after deleting columns",
@@ -2188,6 +2188,19 @@ export const sections = [
       },
       {
         "type": "heading",
+        "text": "02.1.3 - Error address",
+        "level": 4
+      },
+      {
+        "type": "markdown",
+        "content": "Delete rows have error address."
+      },
+      {
+        "type": "output",
+        "content": "<class 'pandas.core.frame.DataFrame'>\nRangeIndex: 30162 entries, 0 to 30161\nData columns (total 17 columns):\n #   Column             Non-Null Count  Dtype  \n---  ------             --------------  -----  \n 0   Address            30162 non-null  object \n 1   Area               30162 non-null  Float64\n 2   Frontage           18600 non-null  Float64\n 3   Access Road        16883 non-null  Float64\n 4   House direction    8969 non-null   string \n 5   Balcony direction  5232 non-null   string \n 6   Floors             26560 non-null  Int64  \n 7   Bedrooms           25003 non-null  Int64  \n 8   Bathrooms          23093 non-null  Int64  \n 9   Legal status       25658 non-null  string \n 10  Furniture state    16065 non-null  string \n 11  Price              30162 non-null  Float64\n 12  Detail address     27346 non-null  object \n 13  Ward               30162 non-null  object \n 14  District           30162 non-null  object \n 15  Province           30162 non-null  object \n 16  Price per m2       30162 non-null  Float64\ndtypes: Float64(5), Int64(3), object(5), string(4)\nmemory usage: 4.1+ MB"
+      },
+      {
+        "type": "heading",
         "text": "02.2 - Delete columns",
         "level": 3
       },
@@ -2197,7 +2210,7 @@ export const sections = [
       },
       {
         "type": "output",
-        "content": "<class 'pandas.core.frame.DataFrame'>\nRangeIndex: 30165 entries, 0 to 30164\nData columns (total 12 columns):\n #   Column           Non-Null Count  Dtype  \n---  ------           --------------  -----  \n 0   Area             30165 non-null  Float64\n 1   Frontage         18601 non-null  Float64\n 2   Access Road      16885 non-null  Float64\n 3   Floors           26563 non-null  Int64  \n 4   Bedrooms         25005 non-null  Int64  \n 5   Bathrooms        23095 non-null  Int64  \n 6   Legal status     25660 non-null  string \n 7   Furniture state  16067 non-null  string \n 8   Price            30165 non-null  Float64\n 9   Ward             30165 non-null  object \n 10  District         30165 non-null  object \n 11  Province         30165 non-null  object \ndtypes: Float64(4), Int64(3), object(3), string(2)\nmemory usage: 3.0+ MB"
+        "content": "<class 'pandas.core.frame.DataFrame'>\nRangeIndex: 30162 entries, 0 to 30161\nData columns (total 12 columns):\n #   Column           Non-Null Count  Dtype  \n---  ------           --------------  -----  \n 0   Area             30162 non-null  Float64\n 1   Frontage         18600 non-null  Float64\n 2   Access Road      16883 non-null  Float64\n 3   Floors           26560 non-null  Int64  \n 4   Bedrooms         25003 non-null  Int64  \n 5   Bathrooms        23093 non-null  Int64  \n 6   Legal status     25658 non-null  string \n 7   Furniture state  16065 non-null  string \n 8   Price            30162 non-null  Float64\n 9   Ward             30162 non-null  object \n 10  District         30162 non-null  object \n 11  Province         30162 non-null  object \ndtypes: Float64(4), Int64(3), object(3), string(2)\nmemory usage: 3.0+ MB"
       },
       {
         "type": "table",
@@ -2356,7 +2369,7 @@ export const sections = [
       },
       {
         "type": "output",
-        "content": "<class 'pandas.core.frame.DataFrame'>\nRangeIndex: 30165 entries, 0 to 30164\nData columns (total 12 columns):\n #   Column           Non-Null Count  Dtype  \n---  ------           --------------  -----  \n 0   Area             30165 non-null  Float64\n 1   Frontage         18601 non-null  Float64\n 2   Access Road      16885 non-null  Float64\n 3   Floors           26563 non-null  Int64  \n 4   Bedrooms         25005 non-null  Int64  \n 5   Bathrooms        23095 non-null  Int64  \n 6   Legal status     25660 non-null  string \n 7   Furniture state  30165 non-null  string \n 8   Price            30165 non-null  Float64\n 9   Ward             30165 non-null  object \n 10  District         30165 non-null  object \n 11  Province         30165 non-null  object \ndtypes: Float64(4), Int64(3), object(3), string(2)\nmemory usage: 3.0+ MB"
+        "content": "<class 'pandas.core.frame.DataFrame'>\nRangeIndex: 30162 entries, 0 to 30161\nData columns (total 12 columns):\n #   Column           Non-Null Count  Dtype  \n---  ------           --------------  -----  \n 0   Area             30162 non-null  Float64\n 1   Frontage         18600 non-null  Float64\n 2   Access Road      16883 non-null  Float64\n 3   Floors           26560 non-null  Int64  \n 4   Bedrooms         25003 non-null  Int64  \n 5   Bathrooms        23093 non-null  Int64  \n 6   Legal status     25658 non-null  string \n 7   Furniture state  30162 non-null  string \n 8   Price            30162 non-null  Float64\n 9   Ward             30162 non-null  object \n 10  District         30162 non-null  object \n 11  Province         30162 non-null  object \ndtypes: Float64(4), Int64(3), object(3), string(2)\nmemory usage: 3.0+ MB"
       },
       {
         "type": "heading",
@@ -2369,7 +2382,7 @@ export const sections = [
       },
       {
         "type": "output",
-        "content": "<class 'pandas.core.frame.DataFrame'>\nRangeIndex: 30165 entries, 0 to 30164\nData columns (total 12 columns):\n #   Column           Non-Null Count  Dtype  \n---  ------           --------------  -----  \n 0   Area             30165 non-null  Float64\n 1   Frontage         18601 non-null  Float64\n 2   Access Road      16885 non-null  Float64\n 3   Floors           26563 non-null  Int64  \n 4   Bedrooms         25005 non-null  Int64  \n 5   Bathrooms        23095 non-null  Int64  \n 6   Legal status     30165 non-null  string \n 7   Furniture state  30165 non-null  string \n 8   Price            30165 non-null  Float64\n 9   Ward             30165 non-null  object \n 10  District         30165 non-null  object \n 11  Province         30165 non-null  object \ndtypes: Float64(4), Int64(3), object(3), string(2)\nmemory usage: 3.0+ MB"
+        "content": "<class 'pandas.core.frame.DataFrame'>\nRangeIndex: 30162 entries, 0 to 30161\nData columns (total 12 columns):\n #   Column           Non-Null Count  Dtype  \n---  ------           --------------  -----  \n 0   Area             30162 non-null  Float64\n 1   Frontage         18600 non-null  Float64\n 2   Access Road      16883 non-null  Float64\n 3   Floors           26560 non-null  Int64  \n 4   Bedrooms         25003 non-null  Int64  \n 5   Bathrooms        23093 non-null  Int64  \n 6   Legal status     30162 non-null  string \n 7   Furniture state  30162 non-null  string \n 8   Price            30162 non-null  Float64\n 9   Ward             30162 non-null  object \n 10  District         30162 non-null  object \n 11  Province         30162 non-null  object \ndtypes: Float64(4), Int64(3), object(3), string(2)\nmemory usage: 3.0+ MB"
       },
       {
         "type": "table",
@@ -2538,7 +2551,7 @@ export const sections = [
       },
       {
         "type": "markdown",
-        "content": "Provinces from Hung Yen (ranked 3rd) onward have a significantly lower number of houses for sale compared to Ho Chi Minh City and Hanoi, so grouping them into 'Other' helps prevent bias."
+        "content": "Provinces from Binh Duong (ranked 3rd) onward have a significantly lower number of houses for sale compared to Ho Chi Minh City and Hanoi, so grouping them into 'Other' helps prevent bias."
       },
       {
         "type": "heading",
@@ -2566,17 +2579,17 @@ export const sections = [
         "items": [
           {
             "label": "Decision tree · Test R²",
-            "value": "0.4634",
+            "value": "0.4768",
             "hint": "Test n=6033"
           },
           {
             "label": "LightGBM · Test R²",
-            "value": "0.7139",
+            "value": "0.7075",
             "hint": "Test n=6033"
           },
           {
             "label": "XGBoost · Test R²",
-            "value": "0.7113",
+            "value": "0.7165",
             "hint": "Test n=6033"
           }
         ]
@@ -2591,33 +2604,33 @@ export const sections = [
         "items": [
           {
             "label": "Test R²",
-            "value": "0.4634",
-            "hint": "Validation (OOF): 0.4249"
+            "value": "0.4768",
+            "hint": "Validation (OOF): 0.4265"
           },
           {
             "label": "Test RMSE",
-            "value": "1.6402",
-            "hint": "Validation (OOF): 1.6730"
+            "value": "1.5919",
+            "hint": "Validation (OOF): 1.6778"
           },
           {
             "label": "Test MAE",
-            "value": "1.2813",
-            "hint": "Validation (OOF): 1.3022"
+            "value": "1.2426",
+            "hint": "Validation (OOF): 1.2995"
           },
           {
             "label": "Test MAPE",
-            "value": "26.60%",
-            "hint": "Validation (OOF): 26.92%"
+            "value": "25.84%",
+            "hint": "Validation (OOF): 26.81%"
           }
         ]
       },
       {
         "type": "markdown",
-        "content": "* **Overall performance:** Trails both boosting models substantially (R² = 0.4249 on Validation and 0.4634 on Test; MAPE up to 26.92% and 26.60%), indicating that a single tree lacks the capacity to capture complex nonlinear interactions in housing price data.\n\n* **Split consistency:** Despite lower scores, the split gap remains small (MAPE differs by 0.32%, with Test slightly higher than Validation), meaning the drop is not due to severe split mismatch or localized overfitting.\n\n* **Error structure:** Both MAE (~ 1.28-1.30) and RMSE (~ 1.64-1.67) are noticeably higher, while the RMSE / MAE ratio drops to ~1.28x, pointing to errors spreading more broadly across samples rather than being concentrated primarily in the high-price tail."
+        "content": "* **Overall performance:** Trails both boosting models substantially (R² = 0.4265 on Validation and 0.4768 on Test; MAPE up to 26.81% and 25.84%), indicating that a single tree lacks the capacity to capture complex nonlinear interactions in housing price data.\n\n* **Split consistency:** Despite lower scores, the split gap remains moderate (MAPE differs by 0.97%, with Test outperforming Validation), meaning the drop is not due to severe split mismatch or localized overfitting.\n\n* **Error structure:** Both MAE (~1.24–1.30) and RMSE (~1.59–1.68) are noticeably higher, while the RMSE / MAE ratio stays at ~1.28–1.29x, pointing to errors spreading more broadly across samples rather than being concentrated primarily in the high-price tail."
       },
       {
         "type": "output",
-        "content": "=== Validation (OOF) (n=24132) ===\nMAPE : 26.92%\nMAE  : 1.3022\nRMSE : 1.6730\nR²   : 0.4249\n\n=== Test (n=6033) ===\nMAPE : 26.60%\nMAE  : 1.2813\nRMSE : 1.6402\nR²   : 0.4634"
+        "content": "=== Validation (OOF) (n=24129) ===\nMAPE : 26.81%\nMAE  : 1.2995\nRMSE : 1.6778\nR²   : 0.4265\n\n=== Test (n=6033) ===\nMAPE : 25.84%\nMAE  : 1.2426\nRMSE : 1.5919\nR²   : 0.4768"
       },
       {
         "type": "table",
@@ -2640,28 +2653,28 @@ export const sections = [
         "rows": [
           {
             "c0": "0",
-            "c1": "6.5",
-            "c2": "7.88"
+            "c1": "2.8",
+            "c2": "2.65"
           },
           {
             "c0": "1",
-            "c1": "3.4",
-            "c2": "5.85"
+            "c1": "9.9",
+            "c2": "7.54"
           },
           {
             "c0": "2",
-            "c1": "1.85",
-            "c2": "2.55"
+            "c1": "2.7",
+            "c2": "3.44"
           },
           {
             "c0": "3",
-            "c1": "6.8",
-            "c2": "7.01"
+            "c1": "3.8",
+            "c2": "5.23"
           },
           {
             "c0": "4",
-            "c1": "4.6",
-            "c2": "6.12"
+            "c1": "4.9",
+            "c2": "6.07"
           }
         ]
       },
@@ -2675,33 +2688,33 @@ export const sections = [
         "items": [
           {
             "label": "Test R²",
-            "value": "0.7139",
-            "hint": "Validation (OOF): 0.6947"
+            "value": "0.7075",
+            "hint": "Validation (OOF): 0.6941"
           },
           {
             "label": "Test RMSE",
-            "value": "1.1977",
-            "hint": "Validation (OOF): 1.2189"
+            "value": "1.1902",
+            "hint": "Validation (OOF): 1.2253"
           },
           {
             "label": "Test MAE",
-            "value": "0.8638",
-            "hint": "Validation (OOF): 0.8793"
+            "value": "0.8570",
+            "hint": "Validation (OOF): 0.8837"
           },
           {
             "label": "Test MAPE",
-            "value": "16.80%",
-            "hint": "Validation (OOF): 16.99%"
+            "value": "16.55%",
+            "hint": "Validation (OOF): 17.08%"
           }
         ]
       },
       {
         "type": "markdown",
-        "content": "* **Overall performance:** Achieves the strongest results among the three models across both Validation (OOF) and Test, reaching R² = 0.7139 on Test and keeping MAPE below 17% on both sets.\n\n* **Split consistency:** The gap between Validation and Test is minimal (MAPE differs by 0.19%, MAE by 0.0155, and RMSE by 0.0212), with Test slightly ahead and no clear signs of overfitting.\n\n* **Error structure:** The RMSE / MAE ratio is around 1.39x, which aligns well with real estate data that has a heavy upper price tail—suggesting larger errors are driven by higher-priced properties rather than extreme outliers distorting the whole model."
+        "content": "* **Overall performance:** Achieves the strongest Validation (OOF) results (R² = 0.6941) and the lowest MAPE on both Validation (17.08%) and Test (16.55%), with Test R² reaching 0.7075.\n\n* **Split consistency:** The gap between Validation and Test is minimal (MAPE differs by 0.53%, MAE by 0.0267, and RMSE by 0.0351), with Test slightly ahead and no clear signs of overfitting.\n\n* **Error structure:** The RMSE / MAE ratio is around 1.39x, which aligns well with real estate data that has a heavy upper price tail—suggesting larger errors are driven by higher-priced properties rather than extreme outliers distorting the whole model."
       },
       {
         "type": "output",
-        "content": "=== Validation (OOF) (n=24132) ===\nMAPE : 16.99%\nMAE  : 0.8793\nRMSE : 1.2189\nR²   : 0.6947\n\n=== Test (n=6033) ===\nMAPE : 16.80%\nMAE  : 0.8638\nRMSE : 1.1977\nR²   : 0.7139"
+        "content": "=== Validation (OOF) (n=24129) ===\nMAPE : 17.08%\nMAE  : 0.8837\nRMSE : 1.2253\nR²   : 0.6941\n\n=== Test (n=6033) ===\nMAPE : 16.55%\nMAE  : 0.8570\nRMSE : 1.1902\nR²   : 0.7075"
       },
       {
         "type": "table",
@@ -2724,28 +2737,28 @@ export const sections = [
         "rows": [
           {
             "c0": "0",
-            "c1": "6.5",
-            "c2": "7.62"
+            "c1": "2.8",
+            "c2": "2.92"
           },
           {
             "c0": "1",
-            "c1": "3.4",
-            "c2": "4.04"
+            "c1": "9.9",
+            "c2": "8.73"
           },
           {
             "c0": "2",
-            "c1": "1.85",
-            "c2": "2.54"
+            "c1": "2.7",
+            "c2": "3.19"
           },
           {
             "c0": "3",
-            "c1": "6.8",
-            "c2": "6.92"
+            "c1": "3.8",
+            "c2": "2.72"
           },
           {
             "c0": "4",
-            "c1": "4.6",
-            "c2": "5.36"
+            "c1": "4.9",
+            "c2": "5.73"
           }
         ]
       },
@@ -2759,33 +2772,33 @@ export const sections = [
         "items": [
           {
             "label": "Test R²",
-            "value": "0.7113",
-            "hint": "Validation (OOF): 0.6957"
+            "value": "0.7165",
+            "hint": "Validation (OOF): 0.6918"
           },
           {
             "label": "Test RMSE",
-            "value": "1.2031",
-            "hint": "Validation (OOF): 1.2170"
+            "value": "1.1718",
+            "hint": "Validation (OOF): 1.2299"
           },
           {
             "label": "Test MAE",
-            "value": "0.8683",
-            "hint": "Validation (OOF): 0.8753"
+            "value": "0.8501",
+            "hint": "Validation (OOF): 0.8860"
           },
           {
             "label": "Test MAPE",
-            "value": "17.54%",
-            "hint": "Validation (OOF): 17.51%"
+            "value": "16.87%",
+            "hint": "Validation (OOF): 17.74%"
           }
         ]
       },
       {
         "type": "markdown",
-        "content": "* **Overall performance:** Stays very close to LightGBM (R² = 0.6957 on Validation and 0.7113 on Test), with slightly tighter absolute errors (MAE, RMSE) on Validation.\n\n* **Split consistency:** Shows strong alignment between Validation and Test, particularly on MAPE (17.51% vs. 17.54%), indicating steady generalization across splits.\n\n* **Error structure:** The RMSE / MAE ratio is also around 1.39x, reflecting an error distribution similar to LightGBM while leaning slightly more toward controlling absolute error than percentage error."
+        "content": "* **Overall performance:** Achieves the strongest Test results among the three models (R² = 0.7165, RMSE = 1.1718, MAE = 0.8501), while staying very close to LightGBM on Validation (R² = 0.6918 vs. 0.6941).\n\n* **Split consistency:** Improves steadily from Validation to Test (MAPE drops from 17.74% to 16.87%, MAE from 0.8860 to 0.8501), indicating solid generalization across splits.\n\n* **Error structure:** The RMSE / MAE ratio is around 1.38–1.39x, reflecting an error distribution similar to LightGBM while achieving tighter absolute errors on the Test set."
       },
       {
         "type": "output",
-        "content": "=== Validation (OOF) (n=24132) ===\nMAPE : 17.51%\nMAE  : 0.8753\nRMSE : 1.2170\nR²   : 0.6957\n\n=== Test (n=6033) ===\nMAPE : 17.54%\nMAE  : 0.8683\nRMSE : 1.2031\nR²   : 0.7113"
+        "content": "=== Validation (OOF) (n=24129) ===\nMAPE : 17.74%\nMAE  : 0.8860\nRMSE : 1.2299\nR²   : 0.6918\n\n=== Test (n=6033) ===\nMAPE : 16.87%\nMAE  : 0.8501\nRMSE : 1.1718\nR²   : 0.7165"
       },
       {
         "type": "table",
@@ -2808,28 +2821,28 @@ export const sections = [
         "rows": [
           {
             "c0": "0",
-            "c1": "6.5",
-            "c2": "7.16"
+            "c1": "2.8",
+            "c2": "2.62"
           },
           {
             "c0": "1",
-            "c1": "3.4",
-            "c2": "2.78"
+            "c1": "9.9",
+            "c2": "8.71"
           },
           {
             "c0": "2",
-            "c1": "1.85",
-            "c2": "1.91"
+            "c1": "2.7",
+            "c2": "3.04"
           },
           {
             "c0": "3",
-            "c1": "6.8",
-            "c2": "6.76"
+            "c1": "3.8",
+            "c2": "1.78"
           },
           {
             "c0": "4",
-            "c1": "4.6",
-            "c2": "6.14"
+            "c1": "4.9",
+            "c2": "5.41"
           }
         ]
       },
@@ -2840,7 +2853,7 @@ export const sections = [
       },
       {
         "type": "markdown",
-        "content": "* **Boosting clearly outperforms a single tree:** Both LightGBM and XGBoost beat the Decision Tree across every metric (+0.25 to +0.27 higher R², nearly 9-10% lower MAPE, and MAE reduced from ~1.29 to ~0.87). Combining weak learners via boosting captures nonlinear relationships among location, area, and property attributes much better than a single tree.   \n* **LightGBM leads on percentage error and Test, XGBoost edges out on Validation:** LightGBM achieves lower MAPE by 0.52% on Validation and 0.74% on Test, plus the highest Test R² (0.7139 vs. 0.7113). XGBoost edges ahead slightly on Validation MAE, RMSE, and R² (0.6957 vs. 0.6947).   \n* **Consistent evaluation reliability:** All three models perform slightly better on Test than on Validation (OOF), confirming that the train/validation/test split, per-fold encoding, and log-target transformation are working consistently without obvious data leakage."
+        "content": "* **Boosting clearly outperforms a single tree:** Both LightGBM and XGBoost beat the Decision Tree across every metric (+0.23 to +0.24 higher Test R² and +0.27 higher Validation R², ~9–10% lower MAPE, and Test MAE reduced from 1.24 to ~0.85–0.86). Combining weak learners via boosting captures nonlinear relationships among location, area, and property attributes much better than a single tree.\n* **XGBoost leads on Test R² and absolute error, LightGBM leads on Validation and MAPE:** XGBoost achieves the highest Test R² (0.7165 vs. 0.7075) and lowest Test MAE (0.8501) and RMSE (1.1718). LightGBM edges ahead on Validation OOF across all metrics (R² = 0.6941 vs. 0.6918) and maintains lower MAPE by 0.66% on Validation and 0.32% on Test.\n* **Consistent evaluation reliability:** All three models perform slightly better on Test than on Validation (OOF), confirming that the train/validation/test split, per-fold encoding, and log-target transformation are working consistently without obvious data leakage."
       },
       {
         "type": "table",
@@ -2894,36 +2907,36 @@ export const sections = [
         "rows": [
           {
             "c0": "Decision tree",
-            "val_MAPE": "26.92%",
-            "val_MAE": "1.3022",
-            "val_RMSE": "1.6730",
-            "val_R²": "0.4249",
-            "test_MAPE": "26.60%",
-            "test_MAE": "1.2813",
-            "test_RMSE": "1.6402",
-            "test_R²": "0.4634"
+            "val_MAPE": "26.81%",
+            "val_MAE": "1.2995",
+            "val_RMSE": "1.6778",
+            "val_R²": "0.4265",
+            "test_MAPE": "25.84%",
+            "test_MAE": "1.2426",
+            "test_RMSE": "1.5919",
+            "test_R²": "0.4768"
           },
           {
             "c0": "LightGBM",
-            "val_MAPE": "16.99%",
-            "val_MAE": "0.8793",
-            "val_RMSE": "1.2189",
-            "val_R²": "0.6947",
-            "test_MAPE": "16.80%",
-            "test_MAE": "0.8638",
-            "test_RMSE": "1.1977",
-            "test_R²": "0.7139"
+            "val_MAPE": "17.08%",
+            "val_MAE": "0.8837",
+            "val_RMSE": "1.2253",
+            "val_R²": "0.6941",
+            "test_MAPE": "16.55%",
+            "test_MAE": "0.8570",
+            "test_RMSE": "1.1902",
+            "test_R²": "0.7075"
           },
           {
             "c0": "XGBoost",
-            "val_MAPE": "17.51%",
-            "val_MAE": "0.8753",
-            "val_RMSE": "1.2170",
-            "val_R²": "0.6957",
-            "test_MAPE": "17.54%",
-            "test_MAE": "0.8683",
-            "test_RMSE": "1.2031",
-            "test_R²": "0.7113"
+            "val_MAPE": "17.74%",
+            "val_MAE": "0.8860",
+            "val_RMSE": "1.2299",
+            "val_R²": "0.6918",
+            "test_MAPE": "16.87%",
+            "test_MAE": "0.8501",
+            "test_RMSE": "1.1718",
+            "test_R²": "0.7165"
           }
         ],
         "highlightBest": {
