@@ -50,6 +50,7 @@ function changeType(newType) {
 }
 
 // --- metrics ---
+// just to get commit
 function addMetricItem() {
   props.block.items.push({ label: '', value: '', hint: '' })
 }
