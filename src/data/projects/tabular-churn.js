@@ -9,6 +9,7 @@ export const project = {
   dataType: 'Tabular',
   authorId: '2670276',
   notebook: {
+    github: 'https://github.com/datdat1234/PFDAV-quick-insight/blob/master/source_notebook/VIETNAM_HOUSING_PRICE_PREDICTION.ipynb',
     colab: 'https://colab.research.google.com/drive/1PR-HC8oT6gcfuyJcdPbQ14Cmh3vKlTO6?usp=sharing',
   },
   reportPdf: 'https://drive.google.com/file/d/1xugCZvTwSXBglDrb0SCvFlrpsjHPBzKb/view?usp=sharing',
