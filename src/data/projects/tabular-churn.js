@@ -8,6 +8,10 @@ export const project = {
   title: pageTitle,
   dataType: 'Tabular',
   authorId: '2670276',
+  notebook: {
+    colab: 'https://colab.research.google.com/drive/1PR-HC8oT6gcfuyJcdPbQ14Cmh3vKlTO6?usp=sharing',
+  },
+  reportPdf: 'https://drive.google.com/file/d/1xugCZvTwSXBglDrb0SCvFlrpsjHPBzKb/view?usp=sharing',
   summary: problem,
   problem,
   dataset,

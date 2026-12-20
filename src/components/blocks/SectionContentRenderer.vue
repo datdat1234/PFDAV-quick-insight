@@ -19,7 +19,7 @@ defineProps({
         :ref="(el) => registerCollapsibleRef(item.id, el)"
         :id="item.id"
         :title="item.title"
-        :default-open="true"
+        :default-open="false"
         :heading-level="Math.min(Math.max(item.level + 1, 4), 6)"
         :content-level="Math.min(item.level, 6)"
         @open-change="onOpenChange(item.id, $event)"

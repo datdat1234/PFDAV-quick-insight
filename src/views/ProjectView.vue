@@ -36,7 +36,7 @@ function outlineHeadings(items) {
     .map((item) => ({
       id: item.id,
       title: item.title,
-      defaultOpen: true,
+      defaultOpen: false,
       children: outlineHeadings(item.children),
     }))
 }
@@ -45,7 +45,7 @@ const projectToc = computed(() =>
   projectOutline.value.map((section) => ({
     id: section.id,
     title: section.title,
-    defaultOpen: !!section.defaultOpen,
+    defaultOpen: false,
     children: outlineHeadings(section.outline),
   })),
 )
@@ -161,7 +161,7 @@ function goToProject(slug) {
               :ref="(el) => setCollapsibleRef(s.id, el)"
               :id="s.id"
               :title="s.title"
-              :default-open="!!s.defaultOpen"
+              :default-open="false"
               @open-change="setOpenState(s.id, $event)"
             >
               <SectionContentRenderer

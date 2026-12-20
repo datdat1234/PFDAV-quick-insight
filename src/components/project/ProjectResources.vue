@@ -11,9 +11,9 @@ const props = defineProps({
 <template>
   <div class="project-resources">
     <div class="resource-buttons">
-      <LinkButton :href="project.notebook?.github" label="Notebook (GitHub)" />
-      <LinkButton :href="project.notebook?.colab" label="Open in Colab" />
-      <LinkButton :href="project.reportPdf ? asset(project.reportPdf) : ''" label="PDF report" />
+      <LinkButton :href="project.notebook?.github" label="Open Notebook in GitHub" />
+      <LinkButton :href="project.notebook?.colab" label="Open Notebook in Google Colab" />
+      <LinkButton :href="project.reportPdf ? project.reportPdf : ''" label="PDF report" />
       <LinkButton :href="project.youtube" label="YouTube video" />
     </div>
     <YouTubeEmbed :youtube="project.youtube" />
