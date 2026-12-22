@@ -4,7 +4,7 @@ import { pageTitle, problem, dataset, sections } from './text-sentiment.content.
 
 /** @type {Project} */
 export const project = {
-  slug: 'text-sentiment',
+  slug: 'vietnamese-medical-qa-exploration',
   title: pageTitle,
   dataType: 'Text',
   authorId: '2670266',
