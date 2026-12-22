@@ -8,6 +8,7 @@ export const project = {
   title: pageTitle,
   dataType: 'Image',
   authorId: '2670276',
+  youtube: 'https://youtu.be/bGMkiQCgams',
   summary: problem,
   problem,
   dataset,
