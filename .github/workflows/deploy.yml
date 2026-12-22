@@ -35,6 +35,10 @@ jobs:
       - name: Build
         run: npm run build
 
+      # GitHub Pages has no SPA fallback: serve the app for unknown paths so deep links work.
+      - name: SPA fallback
+        run: cp dist/index.html dist/404.html
+
       - name: Setup Pages
         uses: actions/configure-pages@v6
 
